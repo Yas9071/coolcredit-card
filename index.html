@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cool Credits app — Riyadh 2085</title>
+<meta name="claude:search" content="A clickable phone app prototype from a speculative design project set in Riyadh in 2085, where cooled public air is rationed as Cool Credits. A visitor takes a selfie, enters their name and is issued a personal rotating metallic Arabic and English credit card, then lives an evening of choices: a friend's invitation, a refused gate, sharing credits, a free shade hall, a secret rooftop gathering and a record of everything logged. A switch re-issues the card for a fairer public cooling future.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* One fixed world: charcoal night, desert sand, ice blue for cooled air; heat orange for refusals. Same in both themes. */
+:root{color-scheme:dark;--bg:#0f0e0c;--ch:#171512;--ch2:#211e1a;--ch3:#2c2823;--sand:#c8a47e;--sand2:#e6cfac;--iv:#f4eee3;--ice:#9fd9ec;--ice2:#dff4fa;--heat:#ef5a2a;--deny:#e2442c;--mute:#9a9083;--line:rgba(244,238,227,.12);--disp:'Archivo','Arial Narrow',sans-serif;--ar:'IBM Plex Sans Arabic',sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--iv);font:16px/1.5 'IBM Plex Sans',system-ui,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,label:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+[lang=ar]{font-family:var(--ar)}
+.D{font-family:var(--disp);font-stretch:66%;font-weight:800;text-transform:uppercase;line-height:.95;letter-spacing:-.005em}
+.M{font-family:var(--mono)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.stage{height:100%;display:flex;align-items:center;justify-content:center;gap:clamp(30px,6vw,90px);padding:24px}
+.intro{max-width:420px;display:none}
+.intro h1{font-size:clamp(48px,6vw,84px);margin:14px 0 18px}
+.intro p{color:#d8d0c3;margin:0 0 14px}
+.intro .k{font-size:14px;color:var(--sand)}
+.qrbox{display:flex;gap:18px;align-items:center;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+#qr{flex:none;width:132px}.qrbox svg{width:132px;height:132px;background:#fff;padding:8px;border-radius:6px;flex:none}
+.qrbox span{font-size:14px;color:var(--mute)}
+.phone{position:relative;width:100%;height:100%;overflow:hidden;background:var(--ch)}
+@media (min-width:820px) and (min-height:700px){
+  .intro{display:block}
+  .phone{width:400px;height:min(840px,calc(100vh - 48px));border-radius:46px;box-shadow:0 0 0 10px #050505,0 0 0 11px #2a2a2a,0 40px 100px rgba(0,0,0,.7)}
+}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 22px) 22px calc(env(safe-area-inset-bottom) + 22px);overflow-y:auto;opacity:0;pointer-events:none;transform:translateY(16px);transition:opacity .45s,transform .45s}
+.scr.on{opacity:1;pointer-events:auto;transform:none}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;padding:14px 18px;border-radius:16px;background:var(--iv);color:#13110e;font-weight:600;font-size:17px}
+.btn.ghost{background:transparent;color:var(--iv);border:1px solid var(--line)}
+.btn.ice{background:var(--ice);color:#0c2630}
+.btn.red{background:var(--deny);color:#fff}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.stack{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:20px}
+.small{font-size:13px;color:var(--mute)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-stretch:80%;font-weight:700;font-size:16px}
+.brand svg{width:26px;height:26px}
+.brand [lang=ar]{font-size:13px;color:var(--sand2);font-weight:600}
+h2.t{font-size:44px;margin:26px 0 12px}
+.lead{color:#d8d0c3;font-size:16px;margin:0}
+</style>
+<div class="stage">
+  <div class="intro">
+    <div class="k">Speculative design prototype · Riyadh 2085</div>
+    <h1 class="D">Get your Cool Credits card.</h1>
+    <p>Scan the code with your phone camera. Take your ID photo, enter your name, and the Riyadh Cooling Authority will issue your card. Then try to meet your friends tonight.</p>
+    <p class="small">You can also try it here, in the phone on the right.</p>
+    <div class="qrbox"><div id="qr"><svg viewBox="0 0 35 35" shape-rendering="crispEdges" role="img" aria-label="QR code that opens this app"><rect width="35" height="35" fill="#fff"/><g fill="#0f0e0c"><rect x="1" y="1" width="1" height="1"/><rect x="2" y="1" width="1" height="1"/><rect x="3" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="6" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="9" y="1" width="1" height="1"/><rect x="10" y="1" width="1" height="1"/><rect x="14" y="1" width="1" height="1"/><rect x="18" y="1" width="1" height="1"/><rect x="19" y="1" width="1" height="1"/><rect x="22" y="1" width="1" height="1"/><rect x="23" y="1" width="1" height="1"/><rect x="27" y="1" width="1" height="1"/><rect x="28" y="1" width="1" height="1"/><rect x="29" y="1" width="1" height="1"/><rect x="30" y="1" width="1" height="1"/><rect x="31" y="1" width="1" height="1"/><rect x="32" y="1" width="1" height="1"/><rect x="33" y="1" width="1" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="9" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="13" y="2" width="1" height="1"/><rect x="14" y="2" width="1" height="1"/><rect x="15" y="2" width="1" height="1"/><rect x="19" y="2" width="1" height="1"/><rect x="20" y="2" width="1" height="1"/><rect x="21" y="2" width="1" height="1"/><rect x="22" y="2" width="1" height="1"/><rect x="25" y="2" width="1" height="1"/><rect x="27" y="2" width="1" height="1"/><rect x="33" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="5" y="3" width="1" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="14" y="3" width="1" height="1"/><rect x="15" y="3" width="1" height="1"/><rect x="17" y="3" width="1" height="1"/><rect x="20" y="3" width="1" height="1"/><rect x="21" y="3" width="1" height="1"/><rect x="22" y="3" width="1" height="1"/><rect x="23" y="3" width="1" height="1"/><rect x="27" y="3" width="1" height="1"/><rect x="29" y="3" width="1" height="1"/><rect x="30" y="3" width="1" height="1"/><rect x="31" y="3" width="1" height="1"/><rect x="33" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="4" y="4" width="1" height="1"/><rect x="5" y="4" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="10" y="4" width="1" height="1"/><rect x="15" y="4" width="1" height="1"/><rect x="16" y="4" width="1" height="1"/><rect x="17" y="4" width="1" height="1"/><rect x="19" y="4" width="1" height="1"/><rect x="21" y="4" width="1" height="1"/><rect x="22" y="4" width="1" height="1"/><rect x="23" y="4" width="1" height="1"/><rect x="27" y="4" width="1" height="1"/><rect x="29" y="4" width="1" height="1"/><rect x="30" y="4" width="1" height="1"/><rect x="31" y="4" width="1" height="1"/><rect x="33" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="4" y="5" width="1" height="1"/><rect x="5" y="5" width="1" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="9" y="5" width="1" height="1"/><rect x="16" y="5" width="1" height="1"/><rect x="17" y="5" width="1" height="1"/><rect x="22" y="5" width="1" height="1"/><rect x="23" y="5" width="1" height="1"/><rect x="27" y="5" width="1" height="1"/><rect x="29" y="5" width="1" height="1"/><rect x="30" y="5" width="1" height="1"/><rect x="31" y="5" width="1" height="1"/><rect x="33" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="10" y="6" width="1" height="1"/><rect x="12" y="6" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="16" y="6" width="1" height="1"/><rect x="17" y="6" width="1" height="1"/><rect x="18" y="6" width="1" height="1"/><rect x="19" y="6" width="1" height="1"/><rect x="20" y="6" width="1" height="1"/><rect x="24" y="6" width="1" height="1"/><rect x="27" y="6" width="1" height="1"/><rect x="33" y="6" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="4" y="7" width="1" height="1"/><rect x="5" y="7" width="1" height="1"/><rect x="6" y="7" width="1" height="1"/><rect x="7" y="7" width="1" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="15" y="7" width="1" height="1"/><rect x="17" y="7" width="1" height="1"/><rect x="19" y="7" width="1" height="1"/><rect x="21" y="7" width="1" height="1"/><rect x="23" y="7" width="1" height="1"/><rect x="25" y="7" width="1" height="1"/><rect x="27" y="7" width="1" height="1"/><rect x="28" y="7" width="1" height="1"/><rect x="29" y="7" width="1" height="1"/><rect x="30" y="7" width="1" height="1"/><rect x="31" y="7" width="1" height="1"/><rect x="32" y="7" width="1" height="1"/><rect x="33" y="7" width="1" height="1"/><rect x="10" y="8" width="1" height="1"/><rect x="13" y="8" width="1" height="1"/><rect x="14" y="8" width="1" height="1"/><rect x="16" y="8" width="1" height="1"/><rect x="17" y="8" width="1" height="1"/><rect x="23" y="8" width="1" height="1"/><rect x="25" y="8" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="4" y="9" width="1" height="1"/><rect x="5" y="9" width="1" height="1"/><rect x="6" y="9" width="1" height="1"/><rect x="7" y="9" width="1" height="1"/><rect x="8" y="9" width="1" height="1"/><rect x="9" y="9" width="1" height="1"/><rect x="10" y="9" width="1" height="1"/><rect x="11" y="9" width="1" height="1"/><rect x="13" y="9" width="1" height="1"/><rect x="14" y="9" width="1" height="1"/><rect x="15" y="9" width="1" height="1"/><rect x="17" y="9" width="1" height="1"/><rect x="18" y="9" width="1" height="1"/><rect x="21" y="9" width="1" height="1"/><rect x="23" y="9" width="1" height="1"/><rect x="25" y="9" width="1" height="1"/><rect x="26" y="9" width="1" height="1"/><rect x="29" y="9" width="1" height="1"/><rect x="31" y="9" width="1" height="1"/><rect x="32" y="9" width="1" height="1"/><rect x="33" y="9" width="1" height="1"/><rect x="1" y="10" width="1" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="3" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="9" y="10" width="1" height="1"/><rect x="12" y="10" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/><rect x="15" y="10" width="1" height="1"/><rect x="16" y="10" width="1" height="1"/><rect x="18" y="10" width="1" height="1"/><rect x="19" y="10" width="1" height="1"/><rect x="20" y="10" width="1" height="1"/><rect x="23" y="10" width="1" height="1"/><rect x="24" y="10" width="1" height="1"/><rect x="29" y="10" width="1" height="1"/><rect x="30" y="10" width="1" height="1"/><rect x="31" y="10" width="1" height="1"/><rect x="33" y="10" width="1" height="1"/><rect x="2" y="11" width="1" height="1"/><rect x="3" y="11" width="1" height="1"/><rect x="7" y="11" width="1" height="1"/><rect x="8" y="11" width="1" height="1"/><rect x="11" y="11" width="1" height="1"/><rect x="12" y="11" width="1" height="1"/><rect x="14" y="11" width="1" height="1"/><rect x="16" y="11" width="1" height="1"/><rect x="17" y="11" width="1" height="1"/><rect x="21" y="11" width="1" height="1"/><rect x="22" y="11" width="1" height="1"/><rect x="23" y="11" width="1" height="1"/><rect x="24" y="11" width="1" height="1"/><rect x="29" y="11" width="1" height="1"/><rect x="30" y="11" width="1" height="1"/><rect x="31" y="11" width="1" height="1"/><rect x="32" y="11" width="1" height="1"/><rect x="33" y="11" width="1" height="1"/><rect x="3" y="12" width="1" height="1"/><rect x="6" y="12" width="1" height="1"/><rect x="8" y="12" width="1" height="1"/><rect x="9" y="12" width="1" height="1"/><rect x="10" y="12" width="1" height="1"/><rect x="12" y="12" width="1" height="1"/><rect x="13" y="12" width="1" height="1"/><rect x="14" y="12" width="1" height="1"/><rect x="16" y="12" width="1" height="1"/><rect x="17" y="12" width="1" height="1"/><rect x="19" y="12" width="1" height="1"/><rect x="20" y="12" width="1" height="1"/><rect x="23" y="12" width="1" height="1"/><rect x="24" y="12" width="1" height="1"/><rect x="26" y="12" width="1" height="1"/><rect x="27" y="12" width="1" height="1"/><rect x="28" y="12" width="1" height="1"/><rect x="31" y="12" width="1" height="1"/><rect x="5" y="13" width="1" height="1"/><rect x="7" y="13" width="1" height="1"/><rect x="8" y="13" width="1" height="1"/><rect x="9" y="13" width="1" height="1"/><rect x="10" y="13" width="1" height="1"/><rect x="11" y="13" width="1" height="1"/><rect x="13" y="13" width="1" height="1"/><rect x="14" y="13" width="1" height="1"/><rect x="18" y="13" width="1" height="1"/><rect x="20" y="13" width="1" height="1"/><rect x="22" y="13" width="1" height="1"/><rect x="24" y="13" width="1" height="1"/><rect x="27" y="13" width="1" height="1"/><rect x="28" y="13" width="1" height="1"/><rect x="29" y="13" width="1" height="1"/><rect x="32" y="13" width="1" height="1"/><rect x="33" y="13" width="1" height="1"/><rect x="2" y="14" width="1" height="1"/><rect x="3" y="14" width="1" height="1"/><rect x="6" y="14" width="1" height="1"/><rect x="8" y="14" width="1" height="1"/><rect x="9" y="14" width="1" height="1"/><rect x="11" y="14" width="1" height="1"/><rect x="12" y="14" width="1" height="1"/><rect x="13" y="14" width="1" height="1"/><rect x="14" y="14" width="1" height="1"/><rect x="15" y="14" width="1" height="1"/><rect x="19" y="14" width="1" height="1"/><rect x="20" y="14" width="1" height="1"/><rect x="21" y="14" width="1" height="1"/><rect x="22" y="14" width="1" height="1"/><rect x="27" y="14" width="1" height="1"/><rect x="28" y="14" width="1" height="1"/><rect x="31" y="14" width="1" height="1"/><rect x="1" y="15" width="1" height="1"/><rect x="2" y="15" width="1" height="1"/><rect x="3" y="15" width="1" height="1"/><rect x="5" y="15" width="1" height="1"/><rect x="7" y="15" width="1" height="1"/><rect x="9" y="15" width="1" height="1"/><rect x="10" y="15" width="1" height="1"/><rect x="12" y="15" width="1" height="1"/><rect x="13" y="15" width="1" height="1"/><rect x="14" y="15" width="1" height="1"/><rect x="15" y="15" width="1" height="1"/><rect x="16" y="15" width="1" height="1"/><rect x="18" y="15" width="1" height="1"/><rect x="20" y="15" width="1" height="1"/><rect x="21" y="15" width="1" height="1"/><rect x="27" y="15" width="1" height="1"/><rect x="29" y="15" width="1" height="1"/><rect x="3" y="16" width="1" height="1"/><rect x="9" y="16" width="1" height="1"/><rect x="10" y="16" width="1" height="1"/><rect x="13" y="16" width="1" height="1"/><rect x="15" y="16" width="1" height="1"/><rect x="17" y="16" width="1" height="1"/><rect x="19" y="16" width="1" height="1"/><rect x="21" y="16" width="1" height="1"/><rect x="23" y="16" width="1" height="1"/><rect x="24" y="16" width="1" height="1"/><rect x="25" y="16" width="1" height="1"/><rect x="26" y="16" width="1" height="1"/><rect x="30" y="16" width="1" height="1"/><rect x="31" y="16" width="1" height="1"/><rect x="33" y="16" width="1" height="1"/><rect x="1" y="17" width="1" height="1"/><rect x="3" y="17" width="1" height="1"/><rect x="6" y="17" width="1" height="1"/><rect x="7" y="17" width="1" height="1"/><rect x="8" y="17" width="1" height="1"/><rect x="9" y="17" width="1" height="1"/><rect x="10" y="17" width="1" height="1"/><rect x="13" y="17" width="1" height="1"/><rect x="15" y="17" width="1" height="1"/><rect x="16" y="17" width="1" height="1"/><rect x="23" y="17" width="1" height="1"/><rect x="26" y="17" width="1" height="1"/><rect x="27" y="17" width="1" height="1"/><rect x="28" y="17" width="1" height="1"/><rect x="29" y="17" width="1" height="1"/><rect x="31" y="17" width="1" height="1"/><rect x="1" y="18" width="1" height="1"/><rect x="3" y="18" width="1" height="1"/><rect x="6" y="18" width="1" height="1"/><rect x="10" y="18" width="1" height="1"/><rect x="12" y="18" width="1" height="1"/><rect x="14" y="18" width="1" height="1"/><rect x="15" y="18" width="1" height="1"/><rect x="18" y="18" width="1" height="1"/><rect x="19" y="18" width="1" height="1"/><rect x="20" y="18" width="1" height="1"/><rect x="21" y="18" width="1" height="1"/><rect x="23" y="18" width="1" height="1"/><rect x="27" y="18" width="1" height="1"/><rect x="29" y="18" width="1" height="1"/><rect x="31" y="18" width="1" height="1"/><rect x="32" y="18" width="1" height="1"/><rect x="33" y="18" width="1" height="1"/><rect x="3" y="19" width="1" height="1"/><rect x="6" y="19" width="1" height="1"/><rect x="7" y="19" width="1" height="1"/><rect x="9" y="19" width="1" height="1"/><rect x="13" y="19" width="1" height="1"/><rect x="16" y="19" width="1" height="1"/><rect x="18" y="19" width="1" height="1"/><rect x="19" y="19" width="1" height="1"/><rect x="20" y="19" width="1" height="1"/><rect x="23" y="19" width="1" height="1"/><rect x="24" y="19" width="1" height="1"/><rect x="26" y="19" width="1" height="1"/><rect x="27" y="19" width="1" height="1"/><rect x="28" y="19" width="1" height="1"/><rect x="30" y="19" width="1" height="1"/><rect x="31" y="19" width="1" height="1"/><rect x="33" y="19" width="1" height="1"/><rect x="4" y="20" width="1" height="1"/><rect x="9" y="20" width="1" height="1"/><rect x="12" y="20" width="1" height="1"/><rect x="13" y="20" width="1" height="1"/><rect x="16" y="20" width="1" height="1"/><rect x="17" y="20" width="1" height="1"/><rect x="20" y="20" width="1" height="1"/><rect x="21" y="20" width="1" height="1"/><rect x="25" y="20" width="1" height="1"/><rect x="29" y="20" width="1" height="1"/><rect x="30" y="20" width="1" height="1"/><rect x="31" y="20" width="1" height="1"/><rect x="32" y="20" width="1" height="1"/><rect x="33" y="20" width="1" height="1"/><rect x="1" y="21" width="1" height="1"/><rect x="5" y="21" width="1" height="1"/><rect x="6" y="21" width="1" height="1"/><rect x="7" y="21" width="1" height="1"/><rect x="10" y="21" width="1" height="1"/><rect x="12" y="21" width="1" height="1"/><rect x="13" y="21" width="1" height="1"/><rect x="14" y="21" width="1" height="1"/><rect x="17" y="21" width="1" height="1"/><rect x="19" y="21" width="1" height="1"/><rect x="20" y="21" width="1" height="1"/><rect x="23" y="21" width="1" height="1"/><rect x="25" y="21" width="1" height="1"/><rect x="30" y="21" width="1" height="1"/><rect x="32" y="21" width="1" height="1"/><rect x="33" y="21" width="1" height="1"/><rect x="1" y="22" width="1" height="1"/><rect x="6" y="22" width="1" height="1"/><rect x="8" y="22" width="1" height="1"/><rect x="10" y="22" width="1" height="1"/><rect x="15" y="22" width="1" height="1"/><rect x="24" y="22" width="1" height="1"/><rect x="26" y="22" width="1" height="1"/><rect x="27" y="22" width="1" height="1"/><rect x="29" y="22" width="1" height="1"/><rect x="30" y="22" width="1" height="1"/><rect x="31" y="22" width="1" height="1"/><rect x="1" y="23" width="1" height="1"/><rect x="3" y="23" width="1" height="1"/><rect x="4" y="23" width="1" height="1"/><rect x="5" y="23" width="1" height="1"/><rect x="7" y="23" width="1" height="1"/><rect x="13" y="23" width="1" height="1"/><rect x="14" y="23" width="1" height="1"/><rect x="15" y="23" width="1" height="1"/><rect x="18" y="23" width="1" height="1"/><rect x="19" y="23" width="1" height="1"/><rect x="20" y="23" width="1" height="1"/><rect x="21" y="23" width="1" height="1"/><rect x="22" y="23" width="1" height="1"/><rect x="24" y="23" width="1" height="1"/><rect x="25" y="23" width="1" height="1"/><rect x="27" y="23" width="1" height="1"/><rect x="31" y="23" width="1" height="1"/><rect x="32" y="23" width="1" height="1"/><rect x="33" y="23" width="1" height="1"/><rect x="1" y="24" width="1" height="1"/><rect x="3" y="24" width="1" height="1"/><rect x="8" y="24" width="1" height="1"/><rect x="13" y="24" width="1" height="1"/><rect x="15" y="24" width="1" height="1"/><rect x="16" y="24" width="1" height="1"/><rect x="18" y="24" width="1" height="1"/><rect x="20" y="24" width="1" height="1"/><rect x="21" y="24" width="1" height="1"/><rect x="26" y="24" width="1" height="1"/><rect x="27" y="24" width="1" height="1"/><rect x="28" y="24" width="1" height="1"/><rect x="30" y="24" width="1" height="1"/><rect x="31" y="24" width="1" height="1"/><rect x="32" y="24" width="1" height="1"/><rect x="1" y="25" width="1" height="1"/><rect x="2" y="25" width="1" height="1"/><rect x="3" y="25" width="1" height="1"/><rect x="4" y="25" width="1" height="1"/><rect x="6" y="25" width="1" height="1"/><rect x="7" y="25" width="1" height="1"/><rect x="8" y="25" width="1" height="1"/><rect x="9" y="25" width="1" height="1"/><rect x="12" y="25" width="1" height="1"/><rect x="15" y="25" width="1" height="1"/><rect x="17" y="25" width="1" height="1"/><rect x="21" y="25" width="1" height="1"/><rect x="24" y="25" width="1" height="1"/><rect x="25" y="25" width="1" height="1"/><rect x="26" y="25" width="1" height="1"/><rect x="27" y="25" width="1" height="1"/><rect x="28" y="25" width="1" height="1"/><rect x="29" y="25" width="1" height="1"/><rect x="32" y="25" width="1" height="1"/><rect x="33" y="25" width="1" height="1"/><rect x="9" y="26" width="1" height="1"/><rect x="10" y="26" width="1" height="1"/><rect x="11" y="26" width="1" height="1"/><rect x="12" y="26" width="1" height="1"/><rect x="14" y="26" width="1" height="1"/><rect x="16" y="26" width="1" height="1"/><rect x="18" y="26" width="1" height="1"/><rect x="19" y="26" width="1" height="1"/><rect x="22" y="26" width="1" height="1"/><rect x="25" y="26" width="1" height="1"/><rect x="29" y="26" width="1" height="1"/><rect x="31" y="26" width="1" height="1"/><rect x="32" y="26" width="1" height="1"/><rect x="33" y="26" width="1" height="1"/><rect x="1" y="27" width="1" height="1"/><rect x="2" y="27" width="1" height="1"/><rect x="3" y="27" width="1" height="1"/><rect x="4" y="27" width="1" height="1"/><rect x="5" y="27" width="1" height="1"/><rect x="6" y="27" width="1" height="1"/><rect x="7" y="27" width="1" height="1"/><rect x="9" y="27" width="1" height="1"/><rect x="10" y="27" width="1" height="1"/><rect x="11" y="27" width="1" height="1"/><rect x="13" y="27" width="1" height="1"/><rect x="14" y="27" width="1" height="1"/><rect x="16" y="27" width="1" height="1"/><rect x="17" y="27" width="1" height="1"/><rect x="18" y="27" width="1" height="1"/><rect x="20" y="27" width="1" height="1"/><rect x="21" y="27" width="1" height="1"/><rect x="22" y="27" width="1" height="1"/><rect x="23" y="27" width="1" height="1"/><rect x="24" y="27" width="1" height="1"/><rect x="25" y="27" width="1" height="1"/><rect x="27" y="27" width="1" height="1"/><rect x="29" y="27" width="1" height="1"/><rect x="31" y="27" width="1" height="1"/><rect x="1" y="28" width="1" height="1"/><rect x="7" y="28" width="1" height="1"/><rect x="9" y="28" width="1" height="1"/><rect x="12" y="28" width="1" height="1"/><rect x="14" y="28" width="1" height="1"/><rect x="15" y="28" width="1" height="1"/><rect x="18" y="28" width="1" height="1"/><rect x="19" y="28" width="1" height="1"/><rect x="20" y="28" width="1" height="1"/><rect x="24" y="28" width="1" height="1"/><rect x="25" y="28" width="1" height="1"/><rect x="29" y="28" width="1" height="1"/><rect x="30" y="28" width="1" height="1"/><rect x="31" y="28" width="1" height="1"/><rect x="1" y="29" width="1" height="1"/><rect x="3" y="29" width="1" height="1"/><rect x="4" y="29" width="1" height="1"/><rect x="5" y="29" width="1" height="1"/><rect x="7" y="29" width="1" height="1"/><rect x="9" y="29" width="1" height="1"/><rect x="13" y="29" width="1" height="1"/><rect x="15" y="29" width="1" height="1"/><rect x="16" y="29" width="1" height="1"/><rect x="17" y="29" width="1" height="1"/><rect x="18" y="29" width="1" height="1"/><rect x="20" y="29" width="1" height="1"/><rect x="21" y="29" width="1" height="1"/><rect x="24" y="29" width="1" height="1"/><rect x="25" y="29" width="1" height="1"/><rect x="26" y="29" width="1" height="1"/><rect x="27" y="29" width="1" height="1"/><rect x="28" y="29" width="1" height="1"/><rect x="29" y="29" width="1" height="1"/><rect x="33" y="29" width="1" height="1"/><rect x="1" y="30" width="1" height="1"/><rect x="3" y="30" width="1" height="1"/><rect x="4" y="30" width="1" height="1"/><rect x="5" y="30" width="1" height="1"/><rect x="7" y="30" width="1" height="1"/><rect x="9" y="30" width="1" height="1"/><rect x="11" y="30" width="1" height="1"/><rect x="14" y="30" width="1" height="1"/><rect x="15" y="30" width="1" height="1"/><rect x="17" y="30" width="1" height="1"/><rect x="18" y="30" width="1" height="1"/><rect x="19" y="30" width="1" height="1"/><rect x="22" y="30" width="1" height="1"/><rect x="24" y="30" width="1" height="1"/><rect x="25" y="30" width="1" height="1"/><rect x="26" y="30" width="1" height="1"/><rect x="28" y="30" width="1" height="1"/><rect x="31" y="30" width="1" height="1"/><rect x="32" y="30" width="1" height="1"/><rect x="33" y="30" width="1" height="1"/><rect x="1" y="31" width="1" height="1"/><rect x="3" y="31" width="1" height="1"/><rect x="4" y="31" width="1" height="1"/><rect x="5" y="31" width="1" height="1"/><rect x="7" y="31" width="1" height="1"/><rect x="11" y="31" width="1" height="1"/><rect x="12" y="31" width="1" height="1"/><rect x="15" y="31" width="1" height="1"/><rect x="16" y="31" width="1" height="1"/><rect x="19" y="31" width="1" height="1"/><rect x="20" y="31" width="1" height="1"/><rect x="21" y="31" width="1" height="1"/><rect x="22" y="31" width="1" height="1"/><rect x="23" y="31" width="1" height="1"/><rect x="26" y="31" width="1" height="1"/><rect x="28" y="31" width="1" height="1"/><rect x="29" y="31" width="1" height="1"/><rect x="32" y="31" width="1" height="1"/><rect x="33" y="31" width="1" height="1"/><rect x="1" y="32" width="1" height="1"/><rect x="7" y="32" width="1" height="1"/><rect x="10" y="32" width="1" height="1"/><rect x="11" y="32" width="1" height="1"/><rect x="12" y="32" width="1" height="1"/><rect x="13" y="32" width="1" height="1"/><rect x="20" y="32" width="1" height="1"/><rect x="23" y="32" width="1" height="1"/><rect x="24" y="32" width="1" height="1"/><rect x="25" y="32" width="1" height="1"/><rect x="27" y="32" width="1" height="1"/><rect x="28" y="32" width="1" height="1"/><rect x="29" y="32" width="1" height="1"/><rect x="30" y="32" width="1" height="1"/><rect x="31" y="32" width="1" height="1"/><rect x="32" y="32" width="1" height="1"/><rect x="33" y="32" width="1" height="1"/><rect x="1" y="33" width="1" height="1"/><rect x="2" y="33" width="1" height="1"/><rect x="3" y="33" width="1" height="1"/><rect x="4" y="33" width="1" height="1"/><rect x="5" y="33" width="1" height="1"/><rect x="6" y="33" width="1" height="1"/><rect x="7" y="33" width="1" height="1"/><rect x="9" y="33" width="1" height="1"/><rect x="13" y="33" width="1" height="1"/><rect x="15" y="33" width="1" height="1"/><rect x="16" y="33" width="1" height="1"/><rect x="18" y="33" width="1" height="1"/><rect x="20" y="33" width="1" height="1"/><rect x="23" y="33" width="1" height="1"/><rect x="24" y="33" width="1" height="1"/><rect x="25" y="33" width="1" height="1"/><rect x="27" y="33" width="1" height="1"/><rect x="28" y="33" width="1" height="1"/><rect x="29" y="33" width="1" height="1"/><rect x="31" y="33" width="1" height="1"/></g></svg></div><span>Scan to open on your phone. Your photo stays on your device.</span></div>
+  </div>
+
+  <div class="phone" id="phone">
+
+<style>
+#s-splash{background:radial-gradient(120% 70% at 80% 0%,#3a2a1f,var(--ch) 60%);justify-content:flex-start}
+.temp{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between}
+.temp b{font-family:var(--disp);font-stretch:62%;font-weight:800;font-size:110px;line-height:.8;color:var(--heat)}
+.temp span{font-size:13px;color:var(--sand2);text-align:right}
+</style>
+<section class="scr on" id="s-splash" aria-label="Welcome">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#9fd9ec" stroke-width="1.6"><path d="M20 36.5C20.6 30 19.4 22.5 20 15.5" stroke-linecap="round"/><path d="M18.6 31h2.6M18.9 26h2.4M19 21h2.2" stroke-width="1.1" stroke-linecap="round"/><path d="M20 15.5C16.5 11.5 11 11 5.5 14.5M20 15.5C17.5 9 12.5 6 7.5 6.5M20 15.5C20 9.5 22.5 5.5 26 4M20 15.5C24.5 9.5 29.5 8 34 9M20 15.5C25 12 30.5 13 34.5 17M20 15.5C23.5 14.5 25.5 17.5 26 21.5M20 15.5C16.5 14.5 14.5 17.5 14 21.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>Cool Credits <span lang="ar" dir="rtl">رصيد التبريد</span></div>
+  <h2 class="t D" style="font-size:52px;margin-top:44px">Your city.<br>Your allowance.</h2>
+  <p class="lead">Riyadh Cooling Authority · Citizen registration</p>
+  <div class="temp"><b>47°</b><span>Outside air · 19:41<br>Thursday 17 August 2085</span></div>
+  <div class="stack">
+    <button class="btn" id="start">Register as a citizen</button>
+    <button class="btn ghost" id="resume" hidden>Continue with my card</button>
+    <p class="small" style="text-align:center;margin:6px 0 0">A speculative design prototype. Not a real government service. Your photo never leaves this device.</p>
+  </div>
+</section>
+
+<style>
+.frame{position:relative;width:220px;height:275px;margin:26px auto 0;border-radius:110px/137px;overflow:hidden;background:var(--ch2);border:2px dashed rgba(159,217,236,.5);display:grid;place-items:center}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame .ph{color:var(--mute);font-size:14px;text-align:center;padding:20px}
+.frame::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 6px rgba(15,14,12,.35)}
+.file{position:absolute;width:1px;height:1px;opacity:0}
+label.btn{cursor:pointer}
+</style>
+<section class="scr" id="s-photo" aria-label="ID photo">
+  <div class="small M">STEP 1 OF 2</div>
+  <h2 class="t D">Take your ID photo.</h2>
+  <p class="lead">Face the camera. No sunglasses. Every gate in the city will match this face.</p>
+  <div class="frame" id="frame"><div class="ph">Your photo appears here</div></div>
+  <div class="stack">
+    <input class="file" type="file" id="cam" accept="image/*" capture="user">
+    <input class="file" type="file" id="lib" accept="image/*">
+    <label class="btn ice" for="cam" id="camLbl">Open camera</label>
+    <button class="btn ice" id="camDesk" hidden>Use my phone camera</button>
+    <label class="btn ghost" for="lib">Choose a photo</label>
+    <button class="btn ghost" id="nophoto">Skip — use a silhouette</button>
+    <button class="btn" id="photoNext" hidden>Use this photo</button>
+  </div>
+</section>
+
+<style>
+.field{margin-top:22px}
+.field label{display:block;font-size:13px;color:var(--sand2);margin-bottom:8px}
+.field input{width:100%;min-height:54px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--ch2);color:var(--iv);font:500 18px 'IBM Plex Sans',sans-serif}
+.agree{display:flex;gap:12px;align-items:flex-start;margin-top:20px;font-size:14px;color:#d8d0c3;cursor:pointer}
+.agree input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--ice)}
+.terms{margin-top:14px;padding:14px 16px;border-left:2px solid var(--sand);font-size:13px;color:var(--mute);line-height:1.55}
+</style>
+<section class="scr" id="s-name" aria-label="Your details">
+  <div class="small M">STEP 2 OF 2</div>
+  <h2 class="t D">Who are you?</h2>
+  <p class="lead">Your card is linked to your national ID.</p>
+  <div class="field"><label for="nm">Full name</label><input id="nm" maxlength="22" autocomplete="off" placeholder="e.g. Noura Alharbi"></div>
+  <div class="terms">By registering you agree that: credits expire monthly; every visit to a cooled space is recorded against your ID; unapproved gatherings may result in loss of balance.</div>
+  <label class="agree"><input type="checkbox" id="ok"> I agree to the Cooling Access Terms</label>
+  <div class="stack"><button class="btn" id="issue" disabled>Issue my card</button></div>
+</section>
+
+<style>
+#s-issue{justify-content:center}
+.lines{font-family:var(--mono);font-size:14px;line-height:2.1;color:#cfc7ba}
+.lines div{opacity:0;transition:opacity .3s}.lines div.on{opacity:1}
+.lines b{font-weight:400;color:var(--ice)}
+.bar{height:3px;background:var(--line);margin-top:26px;border-radius:2px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ice);transition:width .5s}
+</style>
+<section class="scr" id="s-issue" aria-label="Issuing card" aria-live="polite">
+  <div class="lines" id="lines"></div>
+  <div class="bar"><i id="bar"></i></div>
+</section>
+
+<style>
+#s-card{background:radial-gradient(80% 50% at 50% 42%,#2b2722,var(--ch) 75%)}
+.cscene{perspective:1100px;margin:38px -6px 0;display:grid;place-items:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.card{position:relative;width:min(350px,100%);aspect-ratio:1.586;transform-style:preserve-3d;cursor:grab}
+.face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;padding:5% 5.5%;display:flex;flex-direction:column;justify-content:space-between;color:#eef0ef;
+ background:radial-gradient(120% 90% at var(--mx,30%) var(--my,20%),rgba(255,255,255,.22),transparent 45%),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px),linear-gradient(135deg,#3a3d3f,#1a1c1d 42%,#2c2f30 68%,#151617);
+ box-shadow:inset 0 0 0 1px rgba(255,255,255,.15),inset 0 1px 0 rgba(255,255,255,.3),0 30px 60px -18px rgba(0,0,0,.85)}
+.face.back{transform:rotateY(180deg)}
+.f-top{display:flex;justify-content:space-between;align-items:flex-start;font-size:8.5px;line-height:1.25;color:#cfd5d4}
+.f-top .a{display:flex;gap:7px;align-items:center}.f-top svg.s{width:22px}
+.f-top [lang=ar]{display:block;font-size:10px;color:#e8ecea}
+.f-mid{display:flex;gap:12px;align-items:center}
+.pic{width:25%;aspect-ratio:.8;border-radius:7px;overflow:hidden;background:#555;position:relative;flex:none;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(159,217,236,.35) 45%,rgba(243,183,165,.3) 55%,transparent 70%);background-size:250% 100%;background-position:var(--fx,50%) 0;mix-blend-mode:screen}
+.who b{display:block;font-size:15px;font-weight:600;letter-spacing:.05em;color:#fff;line-height:1.15;text-transform:uppercase}
+.who span{display:block;font-family:var(--mono);font-size:8.5px;color:#b9c0bf;margin-top:3px}
+.chip{width:34px;height:26px;border-radius:5px;background:linear-gradient(135deg,#e6cfac,#a98760 50%,#e9d7b7);margin-bottom:6px;position:relative}
+.chip::before{content:"";position:absolute;inset:22% 0;border-top:1px solid rgba(60,40,20,.45);border-bottom:1px solid rgba(60,40,20,.45)}
+.f-bot{display:flex;justify-content:space-between;align-items:flex-end}
+.bal{font-family:var(--disp);font-stretch:62%;font-weight:800;font-size:54px;line-height:.8;color:#fff}
+.bal small{font-size:13px;font-stretch:100%;font-weight:600;color:var(--ice);margin-left:5px}
+.f-bot .ar{text-align:right;font-family:var(--ar);font-size:10px;color:#dfe5e3;line-height:1.3}.f-bot .ar b{display:block;font-size:22px;color:#fff}
+.foil{position:absolute;right:6%;top:0;bottom:0;width:8%;background:repeating-linear-gradient(115deg,#9fd9ec 0,#e6cfac 8%,#f3b7a5 16%,#bfe8c9 24%,#9fd9ec 32%);background-size:300% 300%;background-position:var(--fx,50%) 50%;mix-blend-mode:color-dodge;opacity:.26;pointer-events:none}
+.back .terms2{font-size:8px;line-height:1.45;color:#c9cfce;display:grid;grid-template-columns:1fr 1fr;gap:8%}
+.back .terms2 [lang=ar]{text-align:right;font-size:9px}
+.back .strip{height:15%;margin:0 -6%;background:linear-gradient(90deg,#0c0d0d,#1d1f20 60%,#0c0d0d)}
+.code{display:grid;grid-template-columns:repeat(21,1fr);width:22%;aspect-ratio:1;gap:1px;background:#e9ecea;padding:2%;border-radius:3px}.code i{background:#151617}.code i.o{background:transparent}
+.card.ice .face{background:radial-gradient(120% 90% at var(--mx,30%) var(--my,20%),rgba(255,255,255,.5),transparent 45%),repeating-linear-gradient(90deg,rgba(0,40,60,.035) 0 1px,transparent 1px 3px),linear-gradient(135deg,#e9f6fa,#bfe2ee 45%,#dff1f6 70%,#a9d4e3);color:#123;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),0 30px 60px -18px rgba(20,60,80,.5)}
+.card.ice .f-top,.card.ice .who span,.card.ice .f-bot .ar,.card.ice .back .terms2{color:#24434e}
+.card.ice .f-top [lang=ar],.card.ice .who b,.card.ice .bal,.card.ice .f-bot .ar b{color:#0d2a35}.card.ice .bal small{color:#1d6f8a}
+.hint{text-align:center;font-size:13px;color:var(--mute);margin-top:16px}
+.saveimg{display:none;margin-top:16px;text-align:center}
+.saveimg img{width:100%;border-radius:12px}
+</style>
+<section class="scr" id="s-card" aria-label="Your card">
+  <div class="small M" id="cardKick">CARD ISSUED</div>
+  <h2 class="t D" id="cardTitle" style="font-size:40px;margin-top:14px">Welcome, citizen.</h2>
+  <div class="cscene" id="cscene"><div class="card" id="card" tabindex="0" role="img" aria-label="Your Cool Credits card. Drag to rotate, tap to flip."></div></div>
+  <p class="hint">Drag to rotate · tap to flip</p>
+  <div class="saveimg" id="saveimg"><img id="cardimg" alt="Your Cool Credits card as an image"><p class="small">Press and hold the image to save it to your phone.</p></div>
+  <div class="stack">
+    <button class="btn ghost" id="saveBtn">Save my card</button>
+    <button class="btn" id="toHome">Open the app</button>
+  </div>
+</section>
+
+<style>
+#s-app{padding-bottom:0}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top .clock{font-family:var(--mono);font-size:13px;color:var(--sand2)}
+.mini{width:40px;height:40px;border-radius:50%;overflow:hidden;background:var(--ch3);border:1px solid var(--line)}.mini img{width:100%;height:100%;object-fit:cover}
+.view{display:none;flex-direction:column;flex:1;padding-bottom:110px}.view.on{display:flex}
+.hello{font-size:15px;color:#d8d0c3;margin:22px 0 4px}
+.wallet{border-radius:22px;padding:20px;margin-top:10px;background:linear-gradient(135deg,#25221e,#1a1815);border:1px solid var(--line);position:relative;overflow:hidden}
+.wallet .n{font-family:var(--disp);font-stretch:62%;font-weight:800;font-size:96px;line-height:.85;color:var(--iv)}
+.wallet .n small{font-size:20px;font-stretch:100%;color:var(--ice);margin-left:6px}
+.wallet .n.low{color:var(--iv)}
+.meter{height:6px;border-radius:3px;background:var(--line);margin:16px 0 8px;overflow:hidden}.meter i{display:block;height:100%;background:var(--ice);transition:width .8s}
+.row{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute)}
+.notif{display:flex;gap:12px;align-items:center;margin-top:16px;padding:14px 16px;border-radius:18px;background:var(--ch3);text-align:left;width:100%;animation:pop .5s ease}
+.notif .av{width:40px;height:40px;border-radius:50%;background:var(--sand);color:#2a1d10;display:grid;place-items:center;font-weight:700;flex:none}
+.notif b{display:block;font-size:14px}.notif span{font-size:14px;color:#cfc7ba}
+.notif .dot{width:10px;height:10px;border-radius:50%;background:var(--heat);margin-left:auto;flex:none}
+@keyframes pop{from{transform:translateY(12px);opacity:0}}
+.sec{font-size:13px;color:var(--sand2);margin:26px 0 10px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{padding:14px;border-radius:16px;background:var(--ch2);text-align:left}
+.tile b{display:block;font-family:var(--disp);font-stretch:66%;font-size:34px;line-height:1}
+.tile span{font-size:12px;color:var(--mute)}
+.place{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;padding:14px 4px;border-bottom:1px solid var(--line);min-height:44px}
+.place .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:var(--ch2)}
+.place .ic svg{width:34px;height:34px;fill:none;stroke:var(--ice);stroke-width:1.4}
+.place b{display:block;font-size:16px}.place span{font-size:13px;color:var(--mute)}
+.place .c{font-family:var(--disp);font-stretch:70%;font-weight:800;font-size:24px;text-align:right}
+.c.pay{color:var(--sand2)}.c.free{color:var(--ice)}.c.earn{color:#b9e48c}
+.rec li{display:grid;grid-template-columns:48px 1fr auto;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px;color:#cfc7ba}
+.rec li .t{font-family:var(--mono);color:var(--mute)}.rec li .a{font-family:var(--mono);color:var(--sand2)}
+.rec li.p .x{color:#f0b4a2}
+.rec{list-style:none;margin:0;padding:0}
+.big{font-family:var(--disp);font-stretch:62%;font-weight:800;font-size:72px;line-height:.9}
+.tabs{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 10px calc(env(safe-area-inset-bottom) + 10px);background:rgba(15,14,12,.94);border-top:1px solid var(--line);backdrop-filter:blur(10px);z-index:5}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--mute);min-height:48px;padding-top:4px}
+.tabs button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6}
+.tabs button[aria-selected=true]{color:var(--iv)}
+.badge{min-width:18px;height:18px;border-radius:9px;background:var(--heat);color:#fff;font-size:11px;display:inline-grid;place-items:center;padding:0 5px;margin-left:4px}
+</style>
+<section class="scr" id="s-app" aria-label="Cool Credits app">
+  <div class="top"><div class="clock" id="clock">19:41 · 47°C outside</div><button class="mini" id="miniCard" aria-label="Show my card"><img id="miniImg" alt=""></button></div>
+
+  <div class="view on" id="v-home">
+    <p class="hello" id="hello">Good evening.</p>
+    <div class="wallet"><div class="small" id="walletLbl">Balance · August</div><div class="n" id="walletN">14<small>CC</small></div><div class="meter"><i id="meter" style="width:35%"></i></div><div class="row"><span id="walletSub">14 of 40 credits left</span><span>Resets in 14 days</span></div></div>
+    <div id="notifs"></div>
+    <div class="sec">Tonight in Al-Olaya</div>
+    <div class="tiles"><div class="tile"><b style="color:var(--heat)" id="tOut">47°</b><span>Outside air</span></div><div class="tile"><b style="color:var(--ice)">22—04</b><span>Public hours tonight</span></div></div>
+  </div>
+
+  <div class="view" id="v-places">
+    <h2 class="t D" style="font-size:40px;margin-top:20px">Cooled places</h2>
+    <p class="small" id="placesSub" style="margin:0 0 8px">Prices for tonight. Entry is charged at the gate.</p>
+    <div id="placeList"></div>
+  </div>
+
+  <div class="view" id="v-record">
+    <h2 class="t D" style="font-size:40px;margin-top:20px" id="recTitle">My record</h2>
+    <p class="small" id="recSub" style="margin:0">Everything the Authority logged about you tonight.</p>
+    <div class="big" id="recN" style="margin:18px 0 6px">0</div><div class="small" id="recNl">personal records</div>
+    <ul class="rec" id="rec" style="margin-top:16px"></ul>
+  </div>
+
+  <div class="view" id="v-card">
+    <h2 class="t D" style="font-size:40px;margin-top:20px">My card</h2>
+    <div class="cscene" id="cscene2" style="margin-top:10px"><div class="card" id="card2" tabindex="0" role="img" aria-label="Your card"></div></div>
+    <p class="hint">Drag to rotate · tap to flip</p>
+    <div class="stack" style="margin-top:20px"><button class="btn ghost" id="saveBtn2">Save my card</button><button class="btn ghost" id="restart">Start again with a new citizen</button></div>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button role="tab" aria-selected="true" data-v="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>Home</button>
+    <button role="tab" aria-selected="false" data-v="places"><svg viewBox="0 0 24 24"><path d="M3 19a9 9 0 0 1 18 0zM12 10V4"/></svg>Places</button>
+    <button role="tab" aria-selected="false" data-v="record"><svg viewBox="0 0 24 24"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"/></svg><span>Record<span class="badge" id="recBadge" hidden>0</span></span></button>
+    <button role="tab" aria-selected="false" data-v="card"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>Card</button>
+  </nav>
+</section>
+
+<style>
+.sheet{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(5,5,5,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet.on{opacity:1;pointer-events:auto}
+.panel{background:var(--ch2);border-radius:26px 26px 0 0;padding:14px 20px calc(env(safe-area-inset-bottom) + 22px);max-height:92%;overflow-y:auto;transform:translateY(40px);transition:transform .35s}
+.sheet.on .panel{transform:none}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+.panel h3{font-family:var(--disp);font-stretch:66%;font-weight:800;text-transform:uppercase;font-size:32px;line-height:1;margin:6px 0 10px}
+.panel p{color:#d8d0c3;margin:0 0 12px}
+.bub{max-width:82%;padding:10px 14px;border-radius:18px 18px 18px 5px;background:var(--ch3);font-size:15px;margin:6px 0;animation:pop .35s ease}
+.bub small{display:block;font-size:11px;color:var(--sand)}
+.bub.me{margin-left:auto;border-radius:18px 18px 5px 18px;background:var(--ice);color:#0c2630}.bub.me small{color:#1d5266}
+.alert{border:1.5px solid var(--deny);border-radius:16px;padding:14px 16px;margin:12px 0;background:#1a1311;animation:pop .35s ease}
+.alert .h{font-family:var(--mono);font-size:11px;color:var(--ice)}
+.alert b{display:block;font-family:var(--disp);font-stretch:66%;font-weight:800;font-size:28px;text-transform:uppercase;margin:6px 0 2px}
+.alert span{font-family:var(--mono);font-size:13px}.alert em{font-style:normal;color:var(--deny)}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.opts .btn{min-height:48px;font-size:15px}
+.cons{margin:14px 0 6px;padding:12px 0 12px 14px;border-left:2px solid var(--sand);font-family:var(--disp);font-stretch:85%;font-size:19px;line-height:1.3;color:var(--sand2)}
+.cons small{display:block;font-family:'IBM Plex Sans';font-size:11px;color:var(--mute);font-stretch:100%;margin-bottom:4px}
+.amt{display:flex;gap:8px;margin:8px 0 14px}
+.amt button{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);font-family:var(--disp);font-stretch:70%;font-weight:800;font-size:24px}
+.amt button[aria-pressed=true]{background:var(--ice);color:#0c2630;border-color:var(--ice)}
+.panel input[type=text]{width:100%;min-height:50px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--ch3);color:var(--iv);font-size:16px}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="panel" id="panel"></div></div>
+
+<style>
+.gate{position:absolute;inset:0;z-index:30;background:#0b0b0a;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;text-align:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.gate.on{opacity:1;pointer-events:auto}
+.ring{width:210px;height:210px;border-radius:50%;border:2px solid rgba(159,217,236,.35);display:grid;place-items:center;position:relative;transition:border-color .3s,background .3s}
+.ring::before,.ring::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--ice);opacity:0}
+.gate.scan .ring::before{animation:ping 1.2s ease-out infinite}.gate.scan .ring::after{animation:ping 1.2s .6s ease-out infinite}
+@keyframes ping{from{transform:scale(1);opacity:.8}to{transform:scale(1.5);opacity:0}}
+.ring svg{width:70px;height:70px;fill:none;stroke:var(--ice);stroke-width:1.6}
+.gate.no .ring{border-color:var(--deny);background:rgba(226,68,44,.12)}.gate.no .ring svg{stroke:var(--deny)}
+.gate.yes .ring{border-color:var(--ice);background:rgba(159,217,236,.12)}
+.gate.no .gwrap{animation:shake .5s}
+@keyframes shake{20%{transform:translateX(-14px)}40%{transform:translateX(12px)}60%{transform:translateX(-8px)}80%{transform:translateX(5px)}}
+.gate h3{font-family:var(--disp);font-stretch:62%;font-weight:900;font-size:58px;line-height:.9;text-transform:uppercase;margin:30px 0 6px}
+.gate.no h3{color:var(--deny)}.gate.yes h3{color:var(--ice)}
+.gate .ar{font-family:var(--ar);font-size:24px;font-weight:700}
+.gate .m{font-family:var(--mono);font-size:13px;color:#cfc7ba;margin-top:14px;line-height:1.7}
+.gwrap{display:flex;flex-direction:column;align-items:center}
+.gate .stack{width:100%;margin-top:30px}
+</style>
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-live="assertive"><div class="gwrap" id="gwrap"></div></div>
+
+<style>
+.roof{position:absolute;inset:0;z-index:25;background:#070a12;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .4s;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 22px calc(env(safe-area-inset-bottom) + 22px)}
+.roof.on{opacity:1;pointer-events:auto}
+.roof svg.sky{position:absolute;inset:0;width:100%;height:100%}
+.cone{transform-origin:50% 12%;animation:sweep 3.2s ease-in-out infinite alternate}
+@keyframes sweep{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.roof .txt{position:relative}
+.roof h3{font-family:var(--disp);font-stretch:62%;font-weight:800;font-size:46px;text-transform:uppercase;line-height:.95;margin:0 0 10px}
+.roof p{color:#d8d0c3;margin:0 0 16px}
+</style>
+<div class="roof" id="roof" role="dialog" aria-modal="true"></div>
+
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const KEY='cc2085-citizen';
+const STAR='<svg class="s" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 36.5C20.6 30 19.4 22.5 20 15.5" stroke-linecap="round"/><path d="M18.6 31h2.6M18.9 26h2.4M19 21h2.2" stroke-width="1.1" stroke-linecap="round"/><path d="M20 15.5C16.5 11.5 11 11 5.5 14.5M20 15.5C17.5 9 12.5 6 7.5 6.5M20 15.5C20 9.5 22.5 5.5 26 4M20 15.5C24.5 9.5 29.5 8 34 9M20 15.5C25 12 30.5 13 34.5 17M20 15.5C23.5 14.5 25.5 17.5 26 21.5M20 15.5C16.5 14.5 14.5 17.5 14 21.5" stroke-linecap="round" stroke-linejoin="round"/></g></svg>';
+const NFC='<svg viewBox="0 0 30 30" width="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 9c3 4 3 8 0 12"/><path d="M14 6c4.5 5.5 4.5 12.5 0 18"/><path d="M19 3c6 7 6 17 0 24"/></g></svg>';
+const CODE=(()=>{let s='',sd=2085;const r=()=>(sd=(sd*9301+49297)%233280)/233280;for(let y=0;y<21;y++)for(let x=0;x<21;x++){const f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);let on;if(f){const lx=x>13?x-14:x,ly=y>13?y-14:y;on=lx==0||ly==0||lx==6||ly==6||(lx>1&&lx<5&&ly>1&&ly<5)}else on=r()>.5;s+=on?'<i></i>':'<i class="o"></i>'}return s})();
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+
+/* ---------- state ---------- */
+const fresh=()=>({mode:'rationed',credits:14,log:[],costs:[],pooled:false,earned:false,met:null,phase:'evening',chat:0,clock:'19:41'});
+let S={name:'',photo:'',id:'',...fresh()};
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify({name:S.name,photo:S.photo,id:S.id}))}catch(e){}};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.name){S.name=d.name;S.photo=d.photo||'';S.id=d.id||'';$('#resume').hidden=false}}catch(e){}
+const first=()=>S.name.trim().split(/\s+/)[0]||'citizen';
+const R=()=>S.mode==='right';
+
+/* ---------- screens ---------- */
+function go(id){$$('.scr').forEach(s=>s.classList.toggle('on',s.id===id));const s=$('#'+id);s.scrollTop=0}
+$('#start').onclick=()=>{S={name:'',photo:'',id:'',...fresh()};go('s-photo')};
+$('#resume').onclick=()=>{renderCards();openApp()};
+
+/* ---------- photo ---------- */
+function silhouette(){const c=document.createElement('canvas');c.width=480;c.height=600;const x=c.getContext('2d');const g=x.createLinearGradient(0,0,0,600);g.addColorStop(0,'#5a6266');g.addColorStop(1,'#2c3133');x.fillStyle=g;x.fillRect(0,0,480,600);x.fillStyle='#1b1f21';x.beginPath();x.arc(240,250,105,0,7);x.fill();x.beginPath();x.ellipse(240,600,210,190,0,Math.PI,0);x.fill();return c.toDataURL('image/jpeg',.85)}
+function takeFile(f){if(!f)return;const img=new Image();const url=URL.createObjectURL(f);img.onload=()=>{const W=480,H=600,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');const r=Math.max(W/img.width,H/img.height),w=img.width*r,h=img.height*r;
+  x.filter='grayscale(1) contrast(1.18) brightness(1.06)';x.drawImage(img,(W-w)/2,(H-h)/2,w,h);x.filter='none';x.globalCompositeOperation='soft-light';x.fillStyle='rgba(159,217,236,.55)';x.fillRect(0,0,W,H);x.globalCompositeOperation='source-over';
+  S.photo=c.toDataURL('image/jpeg',.82);URL.revokeObjectURL(url);showPhoto()};img.onerror=()=>{URL.revokeObjectURL(url)};img.src=url}
+function showPhoto(){$('#frame').innerHTML='';const i=new Image();i.src=S.photo;i.alt='Your ID photo';$('#frame').appendChild(i);$('#photoNext').hidden=false;$('#camLbl').textContent='Retake'}
+$('#cam').onchange=e=>takeFile(e.target.files[0]);$('#lib').onchange=e=>takeFile(e.target.files[0]);
+$('#nophoto').onclick=()=>{S.photo=silhouette();showPhoto()};
+const touch=matchMedia('(pointer: coarse)').matches;
+if(!touch){$('#camLbl').hidden=true;$('#camDesk').hidden=false;$$('label[for=lib]').forEach(l=>l.textContent='Upload a photo from this computer')}
+$('#camDesk').onclick=()=>sheet(`<h3 id="sheetTitle">Use your phone</h3><p>Laptop browsers can’t open the camera inside this prototype. Scan this code with your phone to take your ID photo there.</p><div style="display:grid;place-items:center;margin:8px 0 16px"><div style="width:220px;background:#fff;padding:10px;border-radius:10px">${$('#qr').innerHTML}</div></div><p class="small">Or upload a photo from this computer, or use a silhouette.</p><div class="opts"><button class="btn ghost" id="cl">Close</button></div>`)||($('#cl').onclick=closeSheet);
+$('#photoNext').onclick=()=>{go('s-name');setTimeout(()=>$('#nm').focus(),400)};
+
+/* ---------- name ---------- */
+const chk=()=>{$('#issue').disabled=!($('#nm').value.trim().length>1&&$('#ok').checked)};
+$('#nm').oninput=chk;$('#ok').onchange=chk;
+$('#issue').onclick=()=>{S.name=$('#nm').value.trim().replace(/\s+/g,' ');S.id='1095 '+String(Math.floor(1000+Math.random()*8999))+' 2085';store();issue(false)};
+
+/* ---------- issuing ---------- */
+function issue(right){
+  go('s-issue');const L=right?['Contacting Neighbourhood Cooling Cooperative','Removing link to national ID','Deleting visit history','Basic cooling access: <b>guaranteed</b>','Re-issuing card…']:['Verifying identity','Matching face to national ID','Linking card to <b>'+esc(S.name)+'</b>','Monthly allowance: <b>40 CC</b>','August usage so far: <b>−26 CC</b>','Balance: <b>14 CC</b>','Issuing card…'];
+  const box=$('#lines');box.innerHTML=L.map(l=>'<div>'+l+'</div>').join('');const ds=[...box.children];$('#bar').style.width='0';
+  ds.forEach((d,i)=>setTimeout(()=>{d.classList.add('on');$('#bar').style.width=((i+1)/ds.length*100)+'%'},reduce?0:350+i*520));
+  setTimeout(()=>{renderCards();$('#cardKick').textContent=right?'CARD RE-ISSUED':'CARD ISSUED';$('#cardTitle').textContent=right?'Cooling is your right, '+first()+'.':'Welcome, '+first()+'.';$('#saveimg').style.display='none';go('s-card');buzz(30)},reduce?200:600+ds.length*520);
+}
+
+/* ---------- card ---------- */
+function cardHTML(){
+  const r=R();
+  return `<div class="face front"><div class="foil"></div>
+   <div class="f-top"><div class="a">${STAR}<div><span lang="ar" dir="rtl">${r?'تعاونية تبريد الأحياء':'هيئة التبريد بالرياض'}</span>${r?'Neighbourhood Cooling Cooperative':'Riyadh Cooling Authority'}</div></div>${NFC}</div>
+   <div class="f-mid"><div class="pic"><img src="${S.photo}" alt=""></div><div class="who"><div class="chip"></div><b>${esc(S.name)}</b><span>${r?'NO ID LINK · ANONYMOUS':'ID '+esc(S.id)}</span><span>${r?'VALID ALWAYS':'CITIZEN · EXPIRES 31 AUG 85'}</span></div></div>
+   <div class="f-bot"><div class="bal">${r?'Free':S.credits}<small>${r?'BASIC ACCESS':'CC'}</small></div><div class="ar"><b>${r?'حق':ar(S.credits)}</b>${r?'حق التبريد':'رصيد تبريد'}</div></div></div>
+   <div class="face back"><div class="f-top"><div class="a">${STAR}<div>${r?'Public cooling card':'Cool Credits access pass'}<span lang="ar" dir="rtl">${r?'بطاقة التبريد العامة':'بطاقة رصيد التبريد'}</span></div></div><span class="M">${r?'v2 · public':'Series C-62'}</span></div>
+   <div class="strip"></div>
+   <div class="terms2"><div>${r?'Entry to any cooled public space within safe capacity. Gates count visitors and store no identity.':'Credits expire monthly. Every visit is recorded against the holder’s national ID. Unapproved gatherings may result in loss of balance.'}</div><div lang="ar" dir="rtl">${r?'يمنح الدخول إلى أي مكان عام مبرَّد ضمن السعة الآمنة. لا تُحفظ الهوية.':'تنتهي صلاحية الرصيد شهرياً. تُسجَّل كل زيارة على الهوية الوطنية.'}</div></div>
+   <div class="f-top" style="align-items:flex-end"><div class="code">${CODE}</div><div style="text-align:right">${r?'Gathering is a civic right.':'Every scan is recorded.'}<br><span lang="ar">${r?'التجمع حق مدني':'كل مسح مُسجَّل'}</span></div></div></div>`}
+function renderCards(){['#card','#card2'].forEach(s=>{const c=$(s);c.innerHTML=cardHTML();c.classList.toggle('ice',R())});$('#miniImg').src=S.photo}
+function spin(sceneSel,cardSel){
+  const sc=$(sceneSel),c=$(cardSel),st={rx:6,ry:-16,drag:false,lx:0,ly:0,moved:0};
+  const apply=()=>{c.style.transform=`rotateX(${st.rx}deg) rotateY(${st.ry}deg)`;const a=((st.ry%360)+360)%360;c.style.setProperty('--mx',(50+Math.sin(st.ry*Math.PI/180)*60)+'%');c.style.setProperty('--my',(40-st.rx*3)+'%');c.style.setProperty('--fx',(a/3.6)+'%')};
+  sc.addEventListener('pointerdown',e=>{st.drag=true;st.lx=e.clientX;st.ly=e.clientY;st.moved=0;try{sc.setPointerCapture(e.pointerId)}catch(_){}});
+  sc.addEventListener('pointermove',e=>{if(!st.drag)return;const dx=e.clientX-st.lx;st.moved+=Math.abs(dx)+Math.abs(e.clientY-st.ly);st.ry+=dx*.6;st.rx=Math.max(-25,Math.min(25,st.rx-(e.clientY-st.ly)*.25));st.lx=e.clientX;st.ly=e.clientY;apply()});
+  const up=()=>{if(st.drag&&st.moved<6){st.ry+=180}st.drag=false;apply()};
+  sc.addEventListener('pointerup',up);sc.addEventListener('pointercancel',()=>{st.drag=false});
+  c.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){st.ry-=20;apply()}if(e.key==='ArrowRight'){st.ry+=20;apply()}if(e.key==='Enter'||e.key===' '){e.preventDefault();st.ry+=180;apply()}});
+  c.style.transition='transform .5s cubic-bezier(.2,.8,.2,1)';
+  let t0=performance.now();(function idle(){requestAnimationFrame(idle);if(st.drag||reduce||!sc.offsetParent)return;const t=(performance.now()-t0)/1000;c.style.transition='transform .5s cubic-bezier(.2,.8,.2,1)';const ry=st.ry+Math.sin(t*.6)*7,rx=st.rx+Math.sin(t*.9)*2;c.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;c.style.setProperty('--fx',(((ry%360)+360)%360/3.6)+'%');c.style.setProperty('--mx',(50+Math.sin(ry*Math.PI/180)*60)+'%')})();
+  apply();
+}
+spin('#cscene','#card');spin('#cscene2','#card2');
+
+/* card as an image (works for everyone: press and hold to save) */
+function cardPNG(){return new Promise(res=>{
+  const W=1012,H=638,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),r=R();
+  const rr=(X,Y,w,h,ra)=>{x.beginPath();x.moveTo(X+ra,Y);x.arcTo(X+w,Y,X+w,Y+h,ra);x.arcTo(X+w,Y+h,X,Y+h,ra);x.arcTo(X,Y+h,X,Y,ra);x.arcTo(X,Y,X+w,Y,ra);x.closePath()};
+  rr(0,0,W,H,44);x.save();x.clip();
+  const g=x.createLinearGradient(0,0,W,H);if(r){g.addColorStop(0,'#e9f6fa');g.addColorStop(.45,'#bfe2ee');g.addColorStop(.7,'#dff1f6');g.addColorStop(1,'#a9d4e3')}else{g.addColorStop(0,'#3a3d3f');g.addColorStop(.42,'#1a1c1d');g.addColorStop(.68,'#2c2f30');g.addColorStop(1,'#151617')}
+  x.fillStyle=g;x.fillRect(0,0,W,H);for(let i=0;i<W;i+=3){x.fillStyle=r?'rgba(0,40,60,.035)':'rgba(255,255,255,.03)';x.fillRect(i,0,1,H)}
+  const sh=x.createRadialGradient(260,120,0,260,120,520);sh.addColorStop(0,r?'rgba(255,255,255,.5)':'rgba(255,255,255,.2)');sh.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=sh;x.fillRect(0,0,W,H);
+  const ink=r?'#0d2a35':'#ffffff',sub=r?'#24434e':'#b9c0bf';
+  x.fillStyle=sub;x.font='500 22px "IBM Plex Sans"';x.fillText(r?'Neighbourhood Cooling Cooperative':'Riyadh Cooling Authority',60,78);
+  x.font='600 26px "IBM Plex Sans Arabic"';x.fillStyle=ink;x.textAlign='right';x.fillText(r?'تعاونية تبريد الأحياء':'هيئة التبريد بالرياض',W-60,78);x.textAlign='left';
+  const img=new Image();img.onload=()=>{
+    x.save();rr(60,150,200,250,18);x.clip();x.drawImage(img,60,150,200,250);x.restore();x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=2;rr(60,150,200,250,18);x.stroke();
+    const cg=x.createLinearGradient(300,160,380,220);cg.addColorStop(0,'#e6cfac');cg.addColorStop(.5,'#a98760');cg.addColorStop(1,'#e9d7b7');x.fillStyle=cg;rr(300,160,86,66,12);x.fill();
+    x.fillStyle=ink;x.font='600 40px "IBM Plex Sans"';x.fillText(S.name.toUpperCase().slice(0,22),300,290);
+    x.fillStyle=sub;x.font='400 22px "IBM Plex Mono"';x.fillText(r?'NO ID LINK · ANONYMOUS':'ID '+S.id,300,330);x.fillText(r?'VALID ALWAYS':'CITIZEN · EXPIRES 31 AUG 85',300,364);
+    x.fillStyle=ink;x.font='800 150px Archivo';x.fillText(r?'FREE':String(S.credits),60,H-60);const bw=x.measureText(r?'FREE':String(S.credits)).width;
+    x.fillStyle=r?'#1d6f8a':'#9fd9ec';x.font='600 34px "IBM Plex Sans"';x.fillText(r?'BASIC ACCESS':'CC',72+bw,H-66);
+    x.textAlign='right';x.fillStyle=ink;x.font='700 60px "IBM Plex Sans Arabic"';x.fillText(r?'حق':ar(S.credits),W-60,H-110);x.font='400 26px "IBM Plex Sans Arabic"';x.fillStyle=sub;x.fillText(r?'حق التبريد':'رصيد تبريد',W-60,H-64);x.textAlign='left';
+    x.restore();res(c)};img.src=S.photo});}
+async function saveCard(){
+  const c=await cardPNG();const url=c.toDataURL('image/png');
+  try{const dl=await claude.use('downloads');if(dl){const b=await new Promise(r=>c.toBlob(r,'image/png'));await dl.save({filename:'cool-credits-card.png',data:b});return}}catch(e){}
+  if(!$('#s-card').classList.contains('on'))go('s-card');$('#cardimg').src=url;$('#saveimg').style.display='block';setTimeout(()=>$('#saveimg').scrollIntoView({behavior:'smooth',block:'center'}),50);
+}
+$('#saveBtn').onclick=saveCard;$('#saveBtn2').onclick=saveCard;
+$('#toHome').onclick=()=>openApp();
+$('#restart').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}$('#resume').hidden=true;$('#frame').innerHTML='<div class="ph">Your photo appears here</div>';$('#photoNext').hidden=true;$('#nm').value='';$('#ok').checked=false;chk();S={name:'',photo:'',id:'',...fresh()};go('s-splash')};
+
+/* ---------- app ---------- */
+const PL=()=>R()?[
+ {k:'park',n:'Domed Park North',s:'24°C · 64% of safe capacity',c:'Free',cls:'free',ic:'dome'},
+ {k:'mall',n:'Mall Atrium',s:'27°C · 41% full',c:'Free',cls:'free',ic:'mall'},
+ {k:'shade',n:'Al-Malqaf Shade Hall',s:'29°C · co-op run · upgraded tower',c:'Free',cls:'free',ic:'tower'},
+ {k:'event',n:'National Cooling Day',s:'Optional · nothing added, nothing noted',c:'—',cls:'free',ic:'hall'}]:[
+ {k:'park',n:'Domed Park North',s:'24°C · premium cooling · high demand',c:'18',cls:'pay',ic:'dome'},
+ {k:'mall',n:'Mall Atrium',s:'27°C · shops and food court',c:'12',cls:'pay',ic:'mall'},
+ {k:'street',n:'Cooled street, Tahlia',s:'33°C · misted walkway, 1 hour',c:'4',cls:'pay',ic:'street'},
+ {k:'shade',n:'Al-Malqaf Shade Hall',s:'36°C · wind tower · not on the network',c:'Free',cls:'free',ic:'tower'},
+ {k:'event',n:'National Cooling Day',s:'Official assembly · 2 hours · attendance rewarded',c:'+6',cls:'earn',ic:'hall'}];
+const ICON={dome:'<path d="M4 26h26M6 26a11 13 0 0 1 22 0M17 13v13M9 20h16"/>',mall:'<path d="M5 26h24M7 26V12h20v14M11 16h12M11 21h12"/>',street:'<path d="M8 28L14 6M26 28L20 6M17 9v3M17 16v3M17 23v3"/>',tower:'<path d="M5 27h24M7 27V17h20v10M14 17V7h6v10M15 10h4"/>',hall:'<path d="M5 27h24M7 27V13l10-6 10 6v14M12 27v-7h10v7"/>'};
+function now(){return S.phase==='night'?'23:58':S.phase==='done'?'01:14':S.clock}
+function sync(){
+  const r=R();
+  $('#clock').textContent=now()+' · '+(S.phase==='evening'?'47°C':'38°C')+' outside';
+  $('#hello').textContent=(S.phase==='evening'?'Good evening, ':'Still up, ')+first()+'.';
+  $('#walletLbl').textContent=r?'Basic cooling access':'Balance · August';
+  $('#walletN').innerHTML=r?'Free<small>RIGHT</small>':S.credits+'<small>CC</small>';
+  $('#meter').style.width=r?'100%':Math.min(100,S.credits/40*100)+'%';
+  $('#walletSub').textContent=r?'Limited by safe capacity, never by balance':S.credits+' of 40 credits left';
+  $('#tOut').textContent=S.phase==='evening'?'47°':'38°';
+  $('#placesSub').textContent=r?'Every cooled public space, limited only by how full it is.':'Prices for tonight. Entry is charged at the gate.';
+  $('#placeList').innerHTML=PL().map(p=>`<button class="place" data-k="${p.k}"><span class="ic"><svg viewBox="0 0 34 34">${ICON[p.ic]}</svg></span><span><b>${p.n}</b><span>${p.s}</span></span><span class="c ${p.cls}">${p.c}${/^\d+$/.test(p.c)?'<small style="font-size:.5em"> CC</small>':''}</span></button>`).join('');
+  $$('#placeList .place').forEach(b=>b.onclick=()=>place(b.dataset.k));
+  const pers=S.log.filter(l=>l.p).length;
+  $('#recTitle').textContent=r?'Gate memory':'My record';
+  $('#recSub').textContent=r?'What the city keeps about your evening.':'Everything the Authority logged about you tonight.';
+  $('#recN').textContent=r?'0':pers;$('#recNl').textContent=r?'personal records · counts only':'personal records';
+  $('#rec').innerHTML=[...S.log].reverse().map(l=>`<li class="${l.p?'p':''}"><span class="t">${l.t}</span><span class="x">${esc(l.x)}</span><span class="a">${l.a||''}</span></li>`).join('');
+  $('#recBadge').hidden=!(pers&&!r);$('#recBadge').textContent=pers;
+  renderNotifs();renderCards();
+}
+function log(x,a,p){S.log.push({t:now(),x,a,p})}
+function tab(v){$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v?'true':'false'));$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$('#s-app').scrollTop=0}
+$$('.tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.v));
+$('#miniCard').onclick=()=>tab('card');
+function openApp(){if(!S.log.length){log(R()?'Personal visit tracking: off by law':'Card issued · face matched to national ID',R()?'':'14',!R())}sync();tab('home');go('s-app')}
+
+function renderNotifs(){
+  const n=$('#notifs');let h='';
+  if(S.phase==='evening'&&S.chat<3)h+=`<button class="notif" id="nReem"><span class="av">R</span><span><b>Reem</b><span>Can we go out tonight, ${esc(first())}?</span></span><span class="dot"></span></button>`;
+  if(S.phase==='night')h+=`<button class="notif" id="nLama"><span class="av" style="background:var(--ice);color:#0c2630">L</span><span><b>Lama · 23:58</b><span>rooftop. olaya. 00:30. ${R()?'bring water':'don’t tell anyone'}</span></span><span class="dot"></span></button>`;
+  if(S.phase==='done')h+=`<button class="notif" id="nEnd"><span class="av" style="background:var(--ch);border:1px solid var(--line);color:var(--iv)">✱</span><span><b>Your evening is over</b><span>See what it cost</span></span></button>`;
+  n.innerHTML=h;
+  $('#nReem')&&($('#nReem').onclick=chat);$('#nLama')&&($('#nLama').onclick=invite);$('#nEnd')&&($('#nEnd').onclick=ending);
+}
+
+/* ---------- sheet ---------- */
+function sheet(html){$('#panel').innerHTML='<div class="grab"></div>'+html;$('#sheet').classList.add('on');$('#panel').scrollTop=0}
+function closeSheet(){$('#sheet').classList.remove('on')}
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet()}});
+
+function chat(){
+  const r=R();
+  let h=`<h3 id="sheetTitle">Reem</h3><div class="bub"><small>Reem</small>Can we go out tonight, ${esc(first())}?</div>`;
+  if(S.chat>=1)h+=`<div class="bub me"><small>You</small>${r?'Yes! Where?':'Oops, I don’t think I have enough credits… depends where you’re going?'}</div><div class="bub"><small>Reem</small>Domed Park North. The one with real fresh air.</div>`;
+  if(S.chat>=1&&!r)h+=`<div class="alert"><div class="h">COOL CREDITS · رصيد التبريد</div><b>Domed Park North · 18 CC</b><span>Your balance: ${S.credits} CC${S.credits<18?' — <em>short by '+(18-S.credits)+'</em>':''}</span></div>`;
+  if(S.chat>=1&&r)h+=`<div class="alert" style="border-color:var(--ice)"><div class="h">PUBLIC COOLING</div><b>Domed Park North · open</b><span>64% of safe capacity · free entry</span></div>`;
+  h+='<div class="opts">';
+  if(S.chat===0)h+=`<button class="btn ice" id="rep">${r?'Yes! Where?':'Oops, I don’t think I have enough credits… depends where you’re going?'}</button>`;
+  else h+=`<button class="btn" id="seeP">See cooled places</button>`;
+  h+='</div>';
+  sheet(h);buzz(20);
+  $('#rep')&&($('#rep').onclick=()=>{S.chat=1;chat();buzz([30,60,30])});
+  $('#seeP')&&($('#seeP').onclick=()=>{S.chat=Math.max(S.chat,2);closeSheet();sync();tab('places')});
+}
+
+function place(k){
+  const p=PL().find(x=>x.k===k),r=R();
+  if(k==='event')return eventSheet();
+  if(S.phase!=='evening'){sheet(`<h3 id="sheetTitle">${p.n}</h3><p>${r?'Open until 04:00.':'Closed for tonight’s cooling cycle. Your evening has moved on.'}</p><div class="opts"><button class="btn ghost" id="cl">Close</button></div>`);$('#cl').onclick=closeSheet;return}
+  const cost=r?0:(k==='park'?18:k==='mall'?12:k==='street'?4:0);
+  const extra=k==='shade'&&!r?'<p>No gate. No scan. The hall is not on the network, so nothing about you is recorded here. It is 36°C inside: hot, but survivable.</p>':'';
+  sheet(`<h3 id="sheetTitle">${p.n}</h3><p>${p.s}</p>${extra}<div class="opts">${cost?`<button class="btn ice" id="go">Request access · ${cost} CC</button>`:`<button class="btn ice" id="go">${k==='shade'||r?'Go there':'Request access'}</button>`}<button class="btn ghost" id="cl">Not now</button></div>`);
+  $('#cl').onclick=closeSheet;$('#go').onclick=()=>{closeSheet();gate(k,cost,p.n)};
+}
+
+/* ---------- gate ---------- */
+const GATE_IC='<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M9 9c3 4 3 8 0 12M14 6c4.5 5.5 4.5 12.5 0 18M19 3c6 7 6 17 0 24" stroke-linecap="round"/></svg>';
+function gate(k,cost,name){
+  const g=$('#gate'),w=$('#gwrap'),r=R();
+  if(k==='shade'&&!r){S.met='shade';S.costs.push('An evening at 36°C instead of 24°C');log('— no record: shade halls are not on the network','',false);return result('No gate. No scan.','Thick mud-brick walls, a wind tower pulling air down over a courtyard fountain. Grandmothers, delivery riders, kids doing homework. Your friends are already there.','The oldest building idea in the city is the only room that doesn’t ask who you are.',true)}
+  g.className='gate on scan';w.innerHTML=`<div class="ring">${GATE_IC}</div><h3 style="color:var(--iv)">Hold to gate</h3><div class="m">${esc(name.toUpperCase())}<br>${r?'COUNTING VISITORS':'READING ID · CHECKING BALANCE'}</div>`;
+  setTimeout(()=>{
+    if(!r&&S.credits<cost){
+      g.className='gate on no';buzz([80,60,80,60,200]);
+      log(`Gate · ${name} · DENIED · insufficient balance`,'0',true);
+      w.innerHTML=`<div class="ring">${GATE_IC}</div><h3>Access denied</h3><div class="ar" lang="ar">رُفض الدخول</div><div class="m">BALANCE ${S.credits} CC · ENTRY ${cost} CC<br>SHORT BY ${cost-S.credits}</div>
+      <div class="stack"><button class="btn ghost" id="g1">Ask friends to share credits</button><button class="btn ghost" id="g2">Earn credits at an official event</button><button class="btn ghost" id="g3">Find a free shade hall</button><button class="btn" id="g0">Close</button></div>`;
+      const off=()=>{g.className='gate';sync()};
+      $('#g0').onclick=off;$('#g3').onclick=()=>{off();tab('places');place('shade')};
+      $('#g1').onclick=()=>{off();shareSheet()};$('#g2').onclick=()=>{off();eventSheet()};
+      if(S.pooled)$('#g1').disabled=true;if(S.earned)$('#g2').disabled=true;
+    }else{
+      g.className='gate on yes';buzz(40);
+      if(r){log(`${name} · +1 visitor · 64% capacity`,'—',false)}else{S.credits-=cost;log(`Gate · ${name} · ID verified · location stored`,'−'+cost,true);log('Companions detected by proximity: REEM A.','',true)}
+      w.innerHTML=`<div class="ring">${GATE_IC}</div><h3>Access granted</h3><div class="ar" lang="ar">تم السماح بالدخول</div><div class="m">${r?'NO IDENTITY STORED':'−'+cost+' CC · '+S.credits+' LEFT FOR 14 DAYS'}</div><div class="stack"><button class="btn ice" id="g0">Continue</button></div>`;
+      $('#g0').onclick=()=>{g.className='gate';S.met=k;
+        if(r)result('Everyone gets in.','The gate counts one more visitor, not who you are. Reem, Sara, all of you. Nobody did maths on the walk over.','Cooling is infrastructure, like water or streets: limited by capacity, never by your balance.',true);
+        else{S.costs.push(S.pooled?'Reem gave up her last credits so you could go':'Sara stayed home: she had 6 credits');result('You’re in.',S.pooled?'Reem’s credits got you through the gate. She’ll spend the rest of August at home.':'You’re inside. Sara isn’t: she had 6 credits. The group photo has a gap nobody mentions.','A shared allowance means someone always pays for someone else’s evening.',true)}};
+    }
+  },reduce?300:2200);
+}
+
+function shareSheet(){
+  let amt=4;
+  sheet(`<h3 id="sheetTitle">Ask friends</h3><p>Reem has 7 credits left for 14 days. Transfers are allowed, and recorded.</p>
+   <div class="small">Amount</div><div class="amt" role="group" aria-label="Amount">${[2,4,6].map(a=>`<button aria-pressed="${a===4}" data-a="${a}">${a}</button>`).join('')}</div>
+   <label class="small" for="why">Reason for transfer (required by the Authority)</label><input type="text" id="why" maxlength="40" placeholder="e.g. friendship" style="margin-top:8px">
+   <div class="opts"><button class="btn ice" id="send" disabled>Request from Reem</button><button class="btn ghost" id="cl">Cancel</button></div>`);
+  $$('.amt button').forEach(b=>b.onclick=()=>{amt=+b.dataset.a;$$('.amt button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'))});
+  $('#why').oninput=e=>$('#send').disabled=e.target.value.trim().length<2;
+  $('#cl').onclick=closeSheet;
+  $('#send').onclick=()=>{const why=$('#why').value.trim();S.credits+=amt;S.pooled=true;log(`Transfer REEM A. → you · reason: “${why}”`,'+'+amt,true);S.costs.push(`Reem: ${7-amt} credits left for 14 days`);buzz([30,40,30]);
+    result(`Reem sent ${amt} credits.`,`Transfer approved. Your reason, “${why}”, is now part of both your records.`,`Sharing is allowed, and recorded. Reem has ${7-amt} credits left for fourteen days. Friendship has become a ledger.`,false)};
+}
+function eventSheet(){
+  if(R())return result('An event is just an event.','Go if you want to. Nothing is added to your card, nothing is noted.','When attendance isn’t paid for, being there means something again.',false);
+  if(S.earned)return result('Reward already claimed.','Attendance credits are capped at one event per week.','Even loyalty has a ration.',false);
+  sheet(`<h3 id="sheetTitle">National Cooling Day</h3><p>An official assembly in Hall 2. Two hours. Your face is matched to your ID at the entrance and again at the exit. Reward: +6 CC.</p><div class="opts"><button class="btn ice" id="att">Attend (2 hours)</button><button class="btn ghost" id="cl">Not now</button></div>`);
+  $('#cl').onclick=closeSheet;
+  $('#att').onclick=()=>{S.credits+=6;S.earned=true;S.clock='21:50';log('Civic attendance · Hall 2 · face matched to ID','',true);log('Attendance reward · exit verified','+6',true);S.costs.push('Two hours spent being counted at a state event');buzz(30);
+    result('Attendance verified. +6 CC','Two hours of speeches in perfect 22°C air. It’s now 21:50.','The system pays you to be seen where it wants you. Your evening now belongs to its schedule.',false)};
+}
+
+function result(title,body,cons,met){
+  const r=R();
+  sheet(`<h3 id="sheetTitle">${title}</h3><p>${body}</p><div class="cons"><small>${r?'In this future':'What it means'}</small>${cons}</div><div class="opts">${met?'<button class="btn" id="nx">Continue to midnight</button>':'<button class="btn" id="nx">Back to places</button>'}</div>`);
+  sync();
+  $('#nx').onclick=()=>{closeSheet();if(met){S.phase='night';sync();tab('home');setTimeout(()=>buzz([60,80,60]),300)}else{tab('places')}};
+}
+
+/* ---------- midnight ---------- */
+function invite(){
+  const r=R();
+  sheet(`<h3 id="sheetTitle">Lama · 23:58</h3><div class="bub"><small>Lama (cousin)</small>rooftop. olaya. 00:30. ${r?'bring water 💧'.replace(' 💧',''):'don’t tell anyone'}</div>
+   ${r?'<div class="alert" style="border-color:var(--ice)"><div class="h">PUBLIC COOLING</div><b>Licensed night commons</b><span>Misting, water, a heat-safety steward</span></div>':'<div class="alert"><div class="h">COOL CREDITS · WARNING</div><b>Unapproved gathering</b><span>If caught, you may <em>lose your full balance</em>.</span></div>'}
+   <div class="opts"><button class="btn ice" id="goR">Go anyway</button><button class="btn ghost" id="stay">Stay home</button></div>`);
+  $('#goR').onclick=()=>{closeSheet();roof()};
+  $('#stay').onclick=()=>{closeSheet();S.phase='done';S.costs.push(r?'Nothing. You were just tired.':'You missed the rooftop. You’re not in any of the photos.');sync();ending()};
+}
+function roof(){
+  const el=$('#roof'),r=R();if(!r)log('Phone location: Al-Olaya, non-residential rooftop','',true);
+  let stars='';for(let i=0;i<70;i++){stars+=`<circle cx="${(i*53)%400}" cy="${(i*37)%330}" r="${i%5?.8:1.4}" fill="#e9f2f6" opacity="${.3+(i%3)*.2}"/>`}
+  let ppl='';for(let i=0;i<9;i++){const x=30+i*42;ppl+=`<g fill="#05070c"><circle cx="${x}" cy="560" r="9"/><path d="M${x-12} 600v-26a12 12 0 0 1 24 0v26z"/></g>`}
+  el.innerHTML=`<svg class="sky" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="cn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff4fa" stop-opacity=".5"/><stop offset="1" stop-color="#dff4fa" stop-opacity="0"/></linearGradient></defs><rect width="400" height="700" fill="#070a12"/>${stars}<circle cx="70" cy="90" r="18" fill="#efe6d2"/>
+   ${r?'':'<g class="cone" style="transform-box:view-box;transform-origin:200px 84px"><path d="M200 84L120 620H280z" fill="url(#cn)"/></g><g transform="translate(200 80)"><rect x="-22" y="-5" width="44" height="10" rx="4" fill="#2a3346"/><circle cx="0" cy="7" r="4" fill="#ef5a2a"/></g>'}
+   ${Array.from({length:60},(_,i)=>`<rect x="${(i*61)%400}" y="${610+(i*13)%90}" width="3" height="3" fill="#f2c58a" opacity=".55"/>`).join('')}<rect x="0" y="598" width="400" height="12" fill="#1c2333"/>${ppl}</svg>
+   <div class="txt"><div class="small M">${r?'00:41 · 34°C · LICENSED NIGHT COMMONS':'00:41 · 34°C · AL-OLAYA ROOFTOP'}</div><h3>${r?'The roof is open.':'A light in the sky.'}</h3><p>${r?'Thirty people, music, misting lines along the parapet and a steward checking water.':'Thirty people, a speaker turned low, the city humming below. At 01:12 a patrol drone crosses the roof.'}</p><button class="btn ${r?'ice':'red'}" id="still">${r?'Stay till 4am':'Freeze. Stay still.'}</button></div>`;
+  el.classList.add('on');buzz(r?20:[200,100,200]);
+  $('#still').onclick=()=>{el.classList.remove('on');S.phase='done';
+    if(r){log('Heat-safety drone · 31 people · water supply OK','—',false);result2('A heat-safety drone passes.','It counts people to send water and checks nobody is overheating. It records no faces and no IDs.','The same rooftop. The same night. It just isn’t a crime.')}
+    else{log('Patrol drone · thermal cluster · 31 bodies · FLAGGED','',true);log('Your device associated with flagged cluster','',true);S.costs.push('Lama’s building: cooling permit “under review”');result2('Not caught. Not quite.','The drone logs a thermal cluster of 31 bodies and moves on. Your phone was one of 27 devices nearby.','Tomorrow, the building’s cooling permit is “under review”. Lama’s family will pay for a party nobody can prove happened.')}};
+}
+function result2(t,b,c){sheet(`<h3 id="sheetTitle">${t}</h3><p>${b}</p><div class="cons"><small>${R()?'In this future':'What it means'}</small>${c}</div><div class="opts"><button class="btn" id="nx">See what your evening cost</button></div>`);sync();$('#nx').onclick=()=>{closeSheet();ending()}}
+
+/* ---------- ending ---------- */
+function ending(){
+  const r=R(),pers=S.log.filter(l=>l.p).length;
+  sheet(`<h3 id="sheetTitle">${r?'Your evening, as a right.':'What your evening cost.'}</h3>
+   <div class="tiles" style="margin:10px 0 14px"><div class="tile"><b>${r?'Free':S.credits}</b><span>${r?'access all month':'credits left'}</span></div><div class="tile"><b style="color:${r?'var(--ice)':'#f0b4a2'}">${r?0:pers}</b><span>records about you</span></div></div>
+   <ul class="rec">${(S.costs.length?S.costs:['Nothing anyone had to pay for']).map(c=>`<li style="grid-template-columns:1fr"><span class="x">— ${esc(c)}</span></li>`).join('')}</ul>
+   <div class="cons"><small>${r?'Cooling as a right':'Cool Credits'}</small>${r?'Every choice was free. This time, that was true.':'Every choice was yours. None of them were free.'}</div>
+   <div class="opts">${r?'<button class="btn ghost" id="back">Back to the rationed city</button>':'<button class="btn ice" id="alt">Switch to Public Cooling</button>'}<button class="btn ghost" id="rec2">${r?'See gate memory':'See my full record'}</button><button class="btn ghost" id="again">Replay this evening</button></div>`);
+  $('#rec2').onclick=()=>{closeSheet();tab('record')};
+  $('#again').onclick=()=>{closeSheet();const m=S.mode;Object.assign(S,fresh(),{mode:m});openApp()};
+  $('#alt')&&($('#alt').onclick=()=>{closeSheet();Object.assign(S,fresh(),{mode:'right'});issue(true)});
+  $('#back')&&($('#back').onclick=()=>{closeSheet();Object.assign(S,fresh(),{mode:'rationed'});issue(false)});
+}
+
+/* keep the visitor's place if the page is updated while open */
+const snap=()=>({...S});
+window.claude?.hot?.snapshot?.(snap);
+const boot=d=>{if(d&&d.name){S={...S,...d};renderCards();if(d.photo){showPhoto()}}};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
